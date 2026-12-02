@@ -123,6 +123,7 @@
     .problem-card:hover { box-shadow:0 8px 22px rgba(15,23,42,.12); transform:translateY(-1px); }
     .problem-card:active { background:#f9fafb; }
     .problem-name { grid-column:1; grid-row:1; font-weight:800; overflow-wrap:anywhere; }
+    .problem-traits { display:inline-block; max-width:100%; margin-left:6px; padding:2px 8px; border-radius:999px; background:#eef2ff; color:#4338ca; font-size:12px; font-weight:700; line-height:1.4; vertical-align:middle; overflow-wrap:anywhere; }
     .problem-meta { grid-column:1; grid-row:2; color:var(--muted); font-size:12px; }
     .grade { grid-column:2; grid-row:1; justify-self:end; border-radius:10px; padding:7px 10px; background:var(--primary); color:#111; font-weight:900; }
     .empty { padding:26px 12px; text-align:center; color:var(--muted); font-size:14px; }
@@ -257,6 +258,10 @@
         <div class="field">
           <label for="problemName">문제 이름</label>
           <input id="problemName" maxlength="60" placeholder="예: 파란 홀드 다이노" />
+        </div>
+        <div class="field">
+          <label for="problemTraits">문제 특성 (선택)</label>
+          <input id="problemTraits" maxlength="40" placeholder="예: 캠퍼싱/발자유/합손금지 (없으면 비워 두기)" />
         </div>
         <div class="field">
           <label for="problemSetter">출제자</label>
@@ -1147,7 +1152,7 @@
       btn.textContent = "Firestore 저장 중…";
       setMessage("saveMessage", "문제 정보를 저장하고 있습니다…");
       // 사진 보정값(채도, 흰색 배경 투명도)도 함께 저장해 보는 사람 모두 같은 모습으로 봅니다.
-      const base = { name, setter: $("problemSetter").value.trim(), type, grade, holds: state.holds.map(normalizeHold), photo: editorPhotoSettings() };
+      const base = { name, setter: $("problemSetter").value.trim(), traits: $("problemTraits").value.trim(), type, grade, holds: state.holds.map(normalizeHold), photo: editorPhotoSettings() };
       const edit = state.editingProblem;
       if (edit) {
         // 문제변경: 같은 id 문서를 덮어씁니다. 새 사진을 고르지 않았으면 기존 사진을 그대로 유지합니다.
@@ -1191,6 +1196,8 @@
     const id = escapeHtml(p.id);
     const isOpen = state.openActionId === p.id;
     const solvedBadge = state.solved.has(p.id) ? '<span class="solved-badge">✔ 푼 문제</span>' : "";
+    // 문제 특성은 적었을 때만 이름 옆에 보입니다. 비워 두면 예전과 똑같이 보입니다.
+    const traitsBadge = p.traits ? `<span class="problem-traits">${escapeHtml(p.traits)}</span>` : "";
     const feel = feelSummary(p);
     const editButton = state.isAdmin
       ? `<button class="btn secondary compact edit-open" type="button" data-edit-id="${id}" aria-expanded="${isOpen}">수정</button>`
@@ -1203,7 +1210,7 @@
       : "";
     return `
       <article class="problem-card" data-id="${id}" tabindex="0" role="button" aria-label="${escapeHtml(p.name)} 상세 보기">
-        <div class="problem-name">${escapeHtml(p.name || "이름 없는 문제")}${solvedBadge}${editButton}</div>
+        <div class="problem-name">${escapeHtml(p.name || "이름 없는 문제")}${traitsBadge}${solvedBadge}${editButton}</div>
         <div class="grade">${escapeHtml(p.grade || "-")}</div>
         <div class="problem-meta">${typeName(p.type)} · 홀드 ${(p.holds || []).length}개${escapeHtml(setterAndDate(p))}</div>
         ${feel ? `<div class="feel-grade">사용자 체감 ${escapeHtml(feel.grade)} (${feel.count}/${feel.total})</div>` : ""}
@@ -1283,6 +1290,7 @@
     state.openActionId = "";
     $("problemName").value = p.name || "";
     $("problemSetter").value = p.setter || "";
+    $("problemTraits").value = p.traits || "";
     setProblemType(p.type || "bouldering");
     updateEditorGrades();
     $("problemGrade").value = p.grade || "";
@@ -1300,6 +1308,7 @@
     state.editingProblem = null;
     $("problemName").value = "";
     $("problemSetter").value = "";
+    $("problemTraits").value = "";
     fillEditor({ imageUrl: state.wallStored });
   }
   $("cancelEditBtn").addEventListener("click", () => {
