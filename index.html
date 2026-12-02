@@ -25,7 +25,6 @@
     .mini-login { border:1px solid #d1d5db; border-radius:8px; padding:5px 8px; background:#ffffff; color:#374151; font-size:10px; font-weight:600; white-space:nowrap; }
     .nav { display:flex; gap:8px; padding:14px 16px 0; background:#ffffff; }
     .nav button { flex:1; border:0; border-radius:12px 12px 0 0; padding:13px 8px; color:#6b7280; background:#e5e7eb; font-weight:700; }
-    .nav button.admin-login-tab { flex:0 0 auto; padding:8px 12px; margin-left:auto; font-size:11px; border-radius:9px 9px 0 0; opacity:.9; }
     .nav button.active { color:#b45309; background:var(--bg); }
     main { padding:18px 16px 28px; }
     .panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:0 4px 16px rgba(15,23,42,.035); }
@@ -35,8 +34,6 @@
     .field label { font-size:13px; font-weight:700; color:#374151; }
     input,select { width:100%; min-height:46px; border:1px solid #d1d5db; border-radius:11px; padding:10px 12px; background:#ffffff; color:var(--ink); outline:none; }
     input:focus,select:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(245,158,11,.2); }
-    .row { display:flex; gap:10px; }
-    .row > * { flex:1; min-width:0; }
     .btn { border:0; border-radius:12px; padding:13px 16px; background:var(--primary); color:#111; font-weight:800; min-height:46px; box-shadow:none; transition:background .15s, transform .1s; }
     .btn:hover { background:var(--primary-dark); }
     .btn:active { transform:scale(.98); }
@@ -91,6 +88,24 @@
     .member-list li span { flex:none; color:var(--muted); font-size:12px; }
     .feel-row { display:flex; align-items:center; gap:10px; margin:0 0 8px; font-size:13px; font-weight:700; }
     .feel-row select { flex:1; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:#ffffff; font-size:14px; }
+    /* 댓글: 문제 상세 창 아래에 목록과 입력칸이 붙습니다. */
+    .comments { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+    .comments-title { margin:0 0 10px; font-size:15px; }
+    .comments-title span { color:var(--muted); font-weight:700; margin-left:4px; }
+    .comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+    .comment-item { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+    .comment-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--muted); }
+    .comment-head strong { color:var(--ink); font-size:13px; }
+    .comment-actions { margin-left:auto; display:flex; gap:6px; }
+    .comment-actions button { border:0; background:none; padding:2px 4px; font-size:12px; font-weight:700; color:#92400e; cursor:pointer; }
+    .comment-actions button.del { color:#b91c1c; }
+    .comment-text { margin:6px 0 0; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .comment-empty { padding:10px 2px; font-size:13px; color:var(--muted); }
+    .comment-form { display:flex; gap:8px; align-items:flex-end; margin-top:10px; }
+    .comment-form textarea, .comment-edit textarea { flex:1; width:100%; min-height:46px; resize:vertical; border:1px solid #d1d5db; border-radius:11px; padding:10px 12px; background:#ffffff; color:var(--ink); font:inherit; font-size:14px; outline:none; }
+    .comment-form textarea:focus, .comment-edit textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(245,158,11,.2); }
+    .comment-edit { display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+    .comment-edit .row-btns { display:flex; gap:6px; justify-content:flex-end; }
     .hold { position:absolute; width:var(--hold-size,12px); height:var(--hold-size,12px); border:min(3px, calc(var(--hold-size,12px) * .15)) solid transparent; border-radius:50%; background:var(--hold-normal, rgba(160,215,255,.75)); transform:translate(-50%,-50%); box-shadow:0 0 0 max(1px, calc(var(--hold-size,12px) * .1)) rgba(255,255,255,.95),0 1px 6px rgba(0,0,0,.28); pointer-events:auto; cursor:pointer; padding:0; z-index:2; }
     /* 손가락으로 누르기 쉽도록 보이지 않는 터치 영역을 홀드 바깥으로 6px씩 넓힙니다. */
     .hold::before { content:""; position:absolute; inset:-6px; border-radius:50%; }
@@ -116,10 +131,9 @@
     .type-tabs button.active { border-color:var(--primary); background:#fef3c7; color:#92400e; }
     .problem-list { display:flex; flex-direction:column; gap:9px; }
     /* 카드: 이름·등급은 1행, 문제 정보·체감 난이도는 2행으로 맞춥니다. 관리자는 오른쪽에 수정 버튼 칸이 추가됩니다. */
-    .problem-card { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; row-gap:4px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:14px; background:#ffffff; cursor:pointer; }
+    .problem-card { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; row-gap:4px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:14px; background:#ffffff; cursor:pointer; transition:box-shadow .15s, transform .15s; }
     .problem-name .edit-open { margin-left:8px; min-height:28px; padding:3px 10px; font-size:13px; font-weight:800; border-radius:9px; vertical-align:middle; }
     .problem-actions { grid-column:1 / -1; display:flex; gap:8px; justify-content:flex-end; margin-top:6px; }
-    .problem-card { transition:box-shadow .15s, transform .15s; }
     .problem-card:hover { box-shadow:0 8px 22px rgba(15,23,42,.12); transform:translateY(-1px); }
     .problem-card:active { background:#f9fafb; }
     .problem-name { grid-column:1; grid-row:1; font-weight:800; overflow-wrap:anywhere; }
@@ -308,6 +322,16 @@
     </div>
     </div>
     </div>
+    <section id="commentSection" class="comments" aria-label="댓글">
+      <h3 class="comments-title">댓글<span id="commentCount">0</span></h3>
+      <ul id="commentList" class="comment-list"></ul>
+      <div id="commentForm" class="comment-form hidden">
+        <textarea id="commentInput" rows="2" maxlength="200" placeholder="댓글을 입력하세요 (최대 200자)" aria-label="댓글 입력"></textarea>
+        <button id="commentSubmitBtn" class="btn compact" type="button">등록</button>
+      </div>
+      <p id="commentGuestNote" class="small">로그인하면 댓글을 쓸 수 있습니다.</p>
+      <div id="commentMessage" class="message" aria-live="polite"></div>
+    </section>
   </div>
 </div>
 
@@ -365,7 +389,7 @@
     signOut
   } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
   import {
-    getFirestore, collection, addDoc, setDoc, getDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp
+    getFirestore, collection, addDoc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   const app = initializeApp(firebaseConfig);
@@ -402,11 +426,15 @@
   const $ = id => document.getElementById(id);
   // 모바일에서는 select의 change가 picker의 '완료'를 눌러야 발생하므로 input 이벤트도 함께 받아 바로 반영합니다.
   const onInput = (el, handler) => ["input", "change"].forEach(type => el.addEventListener(type, handler));
-  const clamp01 = v => Math.min(1, Math.max(0, v));
+  const clampRange = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const clamp01 = v => clampRange(v, 0, 1);
   const normCoord = v => Number(clamp01(v).toFixed(5));
   const normalizeHold = h => ({ x: h.x, y: h.y, role: h.role || DEFAULT_ROLE, size: h.size || DEFAULT_HOLD_SIZE });
   const problemDoc = id => doc(db, "problems", id);
   const imageDoc = id => doc(db, "problemImages", id);
+  // 댓글은 문제 문서 아래 하위 컬렉션(problems/{문제id}/comments)에 저장합니다.
+  const commentsRef = problemId => collection(db, "problems", problemId, "comments");
+  const commentDoc = (problemId, id) => doc(db, "problems", problemId, "comments", id);
   // 고정 스프레이월 사진(마지막으로 저장한 벽 사진)을 담는 문서입니다.
   const wallDoc = () => doc(db, "settings", "wallPhoto");
   // 예전 방식 문제는 사진이 문서 안(imageDataUrl)이나 URL(imageUrl)로 들어 있습니다.
@@ -424,7 +452,9 @@
     user: null, isAdmin: false, solved: new Set(), myFeel: new Map(), solvesByProblem: new Map(), problems: [], listType: "bouldering", detailId: "",
     holds: [], previewUrl: "", wallFile: null, wallStored: "", holdSize: DEFAULT_HOLD_SIZE, eraseMode: false, selectedHoldIndex: -1,
     openActionId: "",     // 목록에서 '수정'을 눌러 펼친 문제 id
-    editingProblem: null  // 문제변경 중이면 원본 문제 정보, 아니면 null
+    editingProblem: null, // 문제변경 중이면 원본 문제 정보, 아니면 null
+    comments: [],         // 지금 열어 둔 문제의 댓글 (오래된 순)
+    editingComment: null  // 댓글 수정 중이면 { id, text }, 아니면 null
   };
   const drag = { active: null, ignoreClick: false }; // 홀드 드래그 상태 (active: { index, pointerId, startX, startY, moved })
   const problemsRef = collection(db, "problems");
@@ -433,6 +463,7 @@
   // 회원 목록(관리자 전용). 문서 id는 로그인 계정의 uid이고, 아이디와 가입 시각만 저장합니다.
   const membersRef = collection(db, "members");
   let unsubscribeMembers = null;
+  let unsubscribeComments = null;
   const solveDoc = (uid, problemId) => doc(db, "solves", `${uid}_${problemId}`);
   let problemsReady = false; // 문제 목록을 한 번이라도 받았는지 (로딩 중에 빈 목록을 그리지 않으려고)
 
@@ -455,6 +486,12 @@
     const d = value?.toDate ? value.toDate() : (typeof value === "number" ? new Date(value) : null);
     if (!d || isNaN(d)) return "";
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  }
+  // 댓글 시각: YYYY.MM.DD HH:MM
+  function formatDateTime(value) {
+    const d = value?.toDate ? value.toDate() : null;
+    if (!d || isNaN(d)) return "";
+    return `${formatDate(value)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
   // 출제자와 출제일을 " · 출제 이름 · 날짜" 형태로 만듭니다. 값이 없으면 빈 문자열입니다.
   function setterAndDate(p) {
@@ -552,7 +589,7 @@
         // 다리 홀드를 고르면 새 포인트의 기본 크기는 바꾸지 않습니다.
         if (hold.role !== LEG_ROLE) state.holdSize = hold.size || DEFAULT_HOLD_SIZE;
       }
-      refreshEditor();
+      updateHoldTools();
     });
   }
   // 문제 종류(볼더링/지구력)를 정하고 버튼 강조를 맞춥니다. 실제 값은 숨은 select에 둡니다.
@@ -595,8 +632,6 @@
     handle.style.left = `calc(${hold.x * 100}% + ${(reach * 0.85).toFixed(2)}px)`;
     handle.style.top = `calc(${hold.y * 100}% + ${(reach * 0.53).toFixed(2)}px)`;
   }
-  // 홀드가 바뀐 뒤 편집 도구와 홀드 수를 함께 갱신합니다.
-  const refreshEditor = () => { updateHoldTools(); };
   function setWallImage(wall, url) {
     wall.querySelectorAll("img.wall-image").forEach(n => n.remove());
     wall.classList.toggle("has-image", Boolean(url));
@@ -612,6 +647,49 @@
     wall.style.setProperty("--photo-sat", String(saturation / 100));
     veil.style.opacity = String(1 - veilTransparency / 100);
   }
+
+  // ───────── 겹쳐 뜨는 창과 뒤로가기 ─────────
+  // 문제 상세, 사진 크게 보기, 로그인, 회원 관리 창은 열 때 브라우저 기록을 하나 쌓습니다.
+  // 그래서 휴대폰의 뒤로가기 한 번이 맨 위 창 하나만 닫고, 앱 화면은 그대로 둡니다. (위쪽에 있는 창이 앞에 적혀 있습니다.)
+  const overlays = {
+    full:   { id: "fullView",       pushed: false, close: closeFullView },
+    detail: { id: "detailBackdrop", pushed: false, close: () => { $("detailBackdrop").classList.add("hidden"); stopComments(); } },
+    member: { id: "memberBackdrop", pushed: false, close: () => $("memberBackdrop").classList.add("hidden") },
+    auth:   { id: "authBackdrop",   pushed: false, close: () => $("authBackdrop").classList.add("hidden") }
+  };
+  const isOverlayOpen = name => !$(overlays[name].id).classList.contains("hidden");
+  // 창을 연 직후 부릅니다. 이미 기록을 쌓았으면(예: 상세에서 다른 문제로 넘김) 다시 쌓지 않습니다.
+  function pushOverlay(name) {
+    const overlay = overlays[name];
+    if (overlay.pushed) return;
+    history.pushState({ climbOverlay: name }, "");
+    overlay.pushed = true;
+  }
+  // 창을 실제로 닫습니다. 뒤로가기(popstate)나 코드에서 바로 닫을 때 씁니다.
+  function closeOverlay(name) {
+    overlays[name].pushed = false;
+    overlays[name].close();
+  }
+  // 닫기 버튼, Esc, 바깥 누르기: 쌓아 둔 기록이 있으면 그 기록을 되돌려서(뒤로가기와 같은 동작) 닫습니다.
+  function dismissOverlay(name) {
+    if (overlays[name].pushed) history.back();
+    else closeOverlay(name);
+  }
+  window.addEventListener("popstate", () => {
+    const top = Object.keys(overlays).find(isOverlayOpen);
+    if (top) closeOverlay(top);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const top = Object.keys(overlays).find(isOverlayOpen);
+    if (top) dismissOverlay(top);
+  });
+  Object.keys(overlays).forEach(name => {
+    // 창 바깥(어두운 배경)을 누르면 닫습니다. 사진 크게 보기는 배경이 따로 없습니다.
+    if (name === "full") return;
+    const backdrop = $(overlays[name].id);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) dismissOverlay(name); });
+  });
 
   // ───────── 화면 전환 / 로그인 상태 ─────────
   function switchScreen(screen) {
@@ -630,7 +708,7 @@
     $("navCreate").classList.toggle("hidden", !loggedInAdmin);
     $("editorPanel").classList.toggle("hidden", !loggedInAdmin);
     $("memberPanel").classList.toggle("hidden", !loggedInAdmin);
-    if (!loggedInAdmin) closeMemberModal();
+    if (!loggedInAdmin) closeOverlay("member");
     if (!loggedInAdmin && !$("listScreen").classList.contains("hidden")) {
       $("navCreate").classList.remove("active");
     }
@@ -638,7 +716,7 @@
 
   $("navList").addEventListener("click", () => switchScreen("list"));
   $("navCreate").addEventListener("click", () => switchScreen("create"));
-  onInput($("problemType"), () => { updateEditorGrades(); updateHoldTools(); });
+  // 문제 종류는 버튼으로만 바꿉니다(숨은 select는 값을 담아 두는 용도라 직접 change가 발생하지 않습니다).
   document.querySelectorAll("[data-type]").forEach(btn => btn.addEventListener("click", () => {
     setProblemType(btn.dataset.type);
     updateEditorGrades(); updateHoldTools();
@@ -658,7 +736,7 @@
     // 홀드가 선택된 상태에서 사진의 빈 곳을 누르면 선택만 해제합니다. 이때는 새 포인트를 만들지 않습니다.
     if (state.selectedHoldIndex >= 0) {
       state.selectedHoldIndex = -1;
-      refreshEditor();
+      updateHoldTools();
       return;
     }
     if (state.eraseMode) return;
@@ -670,7 +748,7 @@
     });
     // 새로 찍은 홀드는 선택 상태로 두지 않습니다. 기존 홀드를 직접 눌러야 선택(포인팅)됩니다.
     state.selectedHoldIndex = -1;
-    refreshEditor();
+    updateHoldTools();
   });
   // 관리자 편집 화면의 사진 채도/투명도 조절. 값은 편집 벽 요소의 CSS 변수로 전달합니다.
   // 흰색 배경(photoVeil)은 사진 위에 깔리며, 투명도 100%일 때 완전히 투명해서 원본 사진이 보입니다.
@@ -686,33 +764,25 @@
   }
   onInput($("photoVeilTransparency"), applyPhotoStyle);
   applyPhotoStyle();
-  $("holdSize").addEventListener("input", event => {
-    // 다리 홀드가 선택된 동안에는 크기를 바꾸지 않습니다.
-    if (state.selectedHoldIndex >= 0 && state.holds[state.selectedHoldIndex]?.role === LEG_ROLE) return;
-    state.holdSize = Number(event.target.value);
+  // 포인트 크기를 바꿉니다. 슬라이더와 손잡이 드래그가 같은 4~20px 범위를 씁니다.
+  // 홀드가 선택되어 있으면 그 홀드의 크기를, 아니면 다음에 찍을 새 포인트의 기본 크기를 바꿉니다. 다리 홀드는 크기를 바꿀 수 없습니다.
+  const HOLD_SIZE_MIN = 4, HOLD_SIZE_MAX = 20;
+  function setHoldSize(size) {
     const index = state.selectedHoldIndex;
-    if (index >= 0 && state.holds[index]) {
-      state.holds[index].size = state.holdSize;
+    const selected = index >= 0 ? state.holds[index] : null;
+    if (selected && selected.role === LEG_ROLE) return;
+    state.holdSize = Math.round(clampRange(size, HOLD_SIZE_MIN, HOLD_SIZE_MAX));
+    if (selected) {
+      selected.size = state.holdSize;
       // 전체를 다시 그리지 않고, 선택한 홀드 하나의 크기만 바꿉니다.
       const node = $("editorWall").querySelectorAll(".hold")[index];
       if (node) node.style.setProperty("--hold-size", `${state.holdSize}px`);
       placeSizeHandle();
     }
-    $("holdSizeValue").textContent = `${state.holdSize}px`;
-  });
-  // 선택한 홀드의 크기를 바꿉니다. 슬라이더, 손잡이 드래그가 같은 4~60px 범위를 씁니다.
-  const HOLD_SIZE_MIN = 4, HOLD_SIZE_MAX = 20;
-  function setSelectedHoldSize(size) {
-    const index = state.selectedHoldIndex;
-    if (index < 0 || !state.holds[index] || state.holds[index].role === LEG_ROLE) return;
-    state.holdSize = Math.round(clampRange(size, HOLD_SIZE_MIN, HOLD_SIZE_MAX));
-    state.holds[index].size = state.holdSize;
-    const node = $("editorWall").querySelectorAll(".hold")[index];
-    if (node) node.style.setProperty("--hold-size", `${state.holdSize}px`);
     $("holdSize").value = String(state.holdSize);
     $("holdSizeValue").textContent = `${state.holdSize}px`;
-    placeSizeHandle();
   }
+  $("holdSize").addEventListener("input", event => setHoldSize(Number(event.target.value)));
   // 캡처 단계에서 받아야 홀드 자체의 이벤트보다 먼저 손가락 수와 시작 위치를 알 수 있습니다.
   const editorWall = $("editorWall");
   const wallPointers = new Map(); // 사진 위에 닿은 손가락들 (pointerId → 화면 좌표)
@@ -759,7 +829,7 @@
     if (wallPointers.size >= 2) return;
     if (resizeDrag && resizeDrag.pointerId === e.pointerId) {
       const dist = Math.hypot(e.clientX - resizeDrag.cx, e.clientY - resizeDrag.cy);
-      setSelectedHoldSize(resizeDrag.startSize * dist / resizeDrag.startDist);
+      setHoldSize(resizeDrag.startSize * dist / resizeDrag.startDist);
       return;
     }
     const d = drag.active;
@@ -803,12 +873,12 @@
     if (state.selectedHoldIndex < 0 || $("createScreen").classList.contains("hidden")) return;
     if (e.target.closest("#editorWall, button, input, select, label, textarea, a")) return;
     state.selectedHoldIndex = -1;
-    refreshEditor();
+    updateHoldTools();
   });
 
   $("eraseModeBtn").addEventListener("click", () => { state.eraseMode = !state.eraseMode; updateHoldTools(); });
-  $("undoHoldBtn").addEventListener("click", () => { state.holds.pop(); state.selectedHoldIndex = -1; refreshEditor(); });
-  $("clearHoldsBtn").addEventListener("click", () => { state.holds = []; state.selectedHoldIndex = -1; refreshEditor(); });
+  $("undoHoldBtn").addEventListener("click", () => { state.holds.pop(); state.selectedHoldIndex = -1; updateHoldTools(); });
+  $("clearHoldsBtn").addEventListener("click", () => { state.holds = []; state.selectedHoldIndex = -1; updateHoldTools(); });
   $("wallFile").addEventListener("change", async event => {
     const input = event.target;
     const file = input.files?.[0];
@@ -844,6 +914,8 @@
     "auth/weak-password":"비밀번호는 6자 이상이어야 합니다.",
     "auth/email-already-in-use":"이미 사용 중인 아이디입니다.",
     "auth/invalid-credential":"아이디 또는 비밀번호가 올바르지 않습니다.",
+    "auth/user-not-found":"아이디 또는 비밀번호가 올바르지 않습니다.",
+    "auth/wrong-password":"아이디 또는 비밀번호가 올바르지 않습니다.",
     "auth/too-many-requests":"요청이 많습니다. 잠시 후 다시 시도해 주세요.",
     "auth/network-request-failed":"네트워크 연결을 확인해 주세요."
   };
@@ -852,7 +924,6 @@
   const ID_PATTERN = /^[a-z0-9_-]{3,20}$/;
   const MIN_PASSWORD_LENGTH = 6;
   let authMode = "login";
-  let authHistoryPushed = false;
   function setAuthMode(mode) {
     authMode = mode === "signup" ? "signup" : "login";
     document.querySelectorAll("[data-auth-mode]").forEach(button => {
@@ -869,19 +940,12 @@
     setAuthMode(mode);
     $("authPassword").value = "";
     $("authBackdrop").classList.remove("hidden");
-    // 뒤로가기 한 번이 로그인 창만 닫도록 기록을 하나 쌓아 둡니다.
-    if (!authHistoryPushed) { history.pushState({ climbAuth: true }, ""); authHistoryPushed = true; }
+    pushOverlay("auth");
     $("authId").focus();
   }
-  function closeAuthView() {
-    $("authBackdrop").classList.add("hidden");
-    authHistoryPushed = false;
-  }
-  function hideAuthModal() {
-    if (authHistoryPushed) history.back();
-    else closeAuthView();
-  }
   async function submitAuth() {
+    const button = $("authSubmitBtn");
+    if (button.disabled) return; // Enter 키를 연달아 눌러도 한 번만 요청합니다.
     setMessage("authMessage", "");
     const id = $("authId").value.trim().toLowerCase();
     const password = $("authPassword").value;
@@ -898,7 +962,6 @@
       setMessage("authMessage", `비밀번호는 ${MIN_PASSWORD_LENGTH}자 이상이어야 합니다.`, "error");
       return;
     }
-    const button = $("authSubmitBtn");
     button.disabled = true;
     try {
       const email = accountEmail(id);
@@ -920,21 +983,19 @@
   ["authId", "authPassword"].forEach(inputId => {
     $(inputId).addEventListener("keydown", e => { if (e.key === "Enter") submitAuth(); });
   });
-  $("closeAuth").addEventListener("click", hideAuthModal);
+  $("closeAuth").addEventListener("click", () => dismissOverlay("auth"));
   // 회원 관리 팝업: 관리자 페이지의 요약 줄을 누르면 목록이 뜹니다.
-  function closeMemberModal() { $("memberBackdrop").classList.add("hidden"); }
-  $("memberOpenBtn").addEventListener("click", () => $("memberBackdrop").classList.remove("hidden"));
-  $("closeMember").addEventListener("click", closeMemberModal);
-  $("memberBackdrop").addEventListener("click", e => { if (e.target === e.currentTarget) closeMemberModal(); });
-  $("authBackdrop").addEventListener("click", e => { if (e.target === e.currentTarget) hideAuthModal(); });
+  $("memberOpenBtn").addEventListener("click", () => { $("memberBackdrop").classList.remove("hidden"); pushOverlay("member"); });
+  $("closeMember").addEventListener("click", () => dismissOverlay("member"));
 
   // ───────── 푼 문제 체크 ─────────
   let unsubscribeSolves = null;
-  function refreshCards() { if (problemsReady) renderProblemList(); }
   // 로그인한 사람의 푼 문제 목록을 실시간으로 받아 목록 카드와 상세 버튼에 반영합니다.
   // 모든 방문자가 전체 푼 문제 기록을 받아 문제별 체감 난이도 집계에 씁니다. 내 기록(체크 상태, 내 체감 난이도)은 로그인했을 때만 채웁니다.
   function watchSolves(uid) {
     if (unsubscribeSolves) { unsubscribeSolves(); unsubscribeSolves = null; }
+    // 계정이 바뀌거나 로그아웃하면 이전 사람의 체크 표시가 새 기록이 도착할 때까지 남지 않도록 먼저 비웁니다.
+    state.solved = new Set(); state.myFeel = new Map();
     unsubscribeSolves = onSnapshot(solvesRef, snapshot => {
       const byProblem = new Map(), mine = new Set(), myFeel = new Map();
       snapshot.docs.forEach(d => {
@@ -950,13 +1011,13 @@
       state.solvesByProblem = byProblem;
       state.solved = mine;
       state.myFeel = myFeel;
-      refreshCards();
+      renderProblemList();
       renderSolveButton();
     }, error => {
       console.error(error);
       setMessage("solveMessage", `푼 문제 기록을 불러오지 못했습니다: ${error.code || error.message}`, "error");
     });
-    refreshCards();
+    renderProblemList();
     renderSolveButton();
   }
   // 문제를 푼 사람들이 고른 체감 난이도 중 가장 많은 값입니다. 동점이면 더 낮은 등급을 씁니다.
@@ -1041,59 +1102,189 @@
     catch (e) { setMessage("saveMessage", authError(e), "error"); }
   });
 
+  // ───────── 댓글 ─────────
+  // 누구나 읽을 수 있고, 로그인한 회원만 쓸 수 있습니다. 본인은 자기 댓글을 수정·삭제하고, 관리자는 모든 댓글을 삭제할 수 있습니다.
+  // 문제 상세를 열어 둔 동안만 그 문제의 댓글을 실시간으로 받아서 Firestore 읽기 횟수를 아낍니다.
+  const COMMENT_MAX_LENGTH = 200;
+  function stopComments() {
+    if (unsubscribeComments) { unsubscribeComments(); unsubscribeComments = null; }
+    state.comments = [];
+    state.editingComment = null;
+  }
+  function watchComments(problemId) {
+    stopComments();
+    setMessage("commentMessage", "");
+    $("commentInput").value = "";
+    renderComments();
+    // 서버 시각을 아직 받지 못한 내 새 댓글(createdAt 없음)은 맨 아래에 둡니다.
+    const timeOf = c => (c.createdAt?.toDate ? c.createdAt.toDate().getTime() : Infinity);
+    unsubscribeComments = onSnapshot(commentsRef(problemId), snapshot => {
+      state.comments = snapshot.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => { const x = timeOf(a), y = timeOf(b); return x === y ? 0 : x < y ? -1 : 1; });
+      renderComments();
+    }, error => {
+      console.error(error);
+      setMessage("commentMessage", `댓글을 불러오지 못했습니다: ${error.code || error.message}. Firestore 규칙에 댓글 항목이 있는지 확인해 주세요.`, "error");
+    });
+  }
+  function renderComment(c) {
+    const id = escapeHtml(c.id);
+    const mine = Boolean(state.user && c.uid === state.user.uid);
+    const editing = state.editingComment?.id === c.id;
+    const when = c.createdAt?.toDate ? formatDateTime(c.createdAt) : "방금";
+    const head = `<div class="comment-head"><strong>${escapeHtml(c.authorId || "(알 수 없음)")}</strong><span>${escapeHtml(when)}${c.editedAt ? " · 수정됨" : ""}</span>` +
+      (editing ? "" : `<span class="comment-actions">${mine ? `<button type="button" data-comment-action="edit" data-id="${id}">수정</button>` : ""}${mine || state.isAdmin ? `<button type="button" class="del" data-comment-action="delete" data-id="${id}">삭제</button>` : ""}</span>`) +
+      "</div>";
+    const body = editing
+      ? `<div class="comment-edit"><textarea data-comment-edit rows="3" maxlength="${COMMENT_MAX_LENGTH}" aria-label="댓글 수정">${escapeHtml(state.editingComment.text)}</textarea>` +
+        `<div class="row-btns"><button type="button" class="btn ghost compact" data-comment-action="cancel" data-id="${id}">취소</button><button type="button" class="btn compact" data-comment-action="save" data-id="${id}">저장</button></div></div>`
+      : `<p class="comment-text">${escapeHtml(c.text)}</p>`;
+    return `<li class="comment-item">${head}${body}</li>`;
+  }
+  function renderComments() {
+    $("commentCount").textContent = String(state.comments.length);
+    $("commentForm").classList.toggle("hidden", !state.user);
+    $("commentGuestNote").classList.toggle("hidden", Boolean(state.user));
+    $("commentList").innerHTML = state.comments.length
+      ? state.comments.map(renderComment).join("")
+      : '<li class="comment-empty">아직 댓글이 없습니다.</li>';
+  }
+  $("commentSubmitBtn").addEventListener("click", async () => {
+    const user = state.user, problemId = state.detailId;
+    if (!user || !problemId) return;
+    const text = $("commentInput").value.trim();
+    if (!text) { setMessage("commentMessage", "댓글 내용을 입력해 주세요.", "error"); return; }
+    const btn = $("commentSubmitBtn");
+    btn.disabled = true;
+    setMessage("commentMessage", "");
+    try {
+      await addDoc(commentsRef(problemId), { uid: user.uid, authorId: accountIdOf(user), text, createdAt: serverTimestamp() });
+      if (state.detailId === problemId) $("commentInput").value = "";
+    } catch (e) {
+      setMessage("commentMessage", `댓글 등록에 실패했습니다: ${e.code || e.message}`, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  async function saveCommentEdit(id, btn) {
+    const problemId = state.detailId, edit = state.editingComment;
+    const original = state.comments.find(c => c.id === id);
+    if (!edit || edit.id !== id || !original) return;
+    const text = edit.text.trim();
+    if (!text) { setMessage("commentMessage", "댓글 내용을 입력해 주세요.", "error"); return; }
+    if (text === original.text) { state.editingComment = null; renderComments(); return; }
+    btn.disabled = true;
+    setMessage("commentMessage", "");
+    try {
+      await updateDoc(commentDoc(problemId, id), { text, editedAt: serverTimestamp() });
+      state.editingComment = null;
+      renderComments();
+    } catch (e) {
+      setMessage("commentMessage", `댓글 수정에 실패했습니다: ${e.code || e.message}`, "error");
+      btn.disabled = false;
+    }
+  }
+  async function deleteComment(id, btn) {
+    if (!confirm("이 댓글을 삭제할까요?")) return;
+    btn.disabled = true;
+    setMessage("commentMessage", "");
+    try {
+      await deleteDoc(commentDoc(state.detailId, id));
+    } catch (e) {
+      setMessage("commentMessage", `댓글 삭제에 실패했습니다: ${e.code || e.message}`, "error");
+      btn.disabled = false;
+    }
+  }
+  $("commentList").addEventListener("click", event => {
+    const btn = event.target.closest("[data-comment-action]");
+    if (!btn) return;
+    const id = btn.dataset.id;
+    switch (btn.dataset.commentAction) {
+      case "edit": {
+        const c = state.comments.find(item => item.id === id);
+        if (!c) return;
+        state.editingComment = { id, text: c.text };
+        renderComments();
+        const box = $("commentList").querySelector("[data-comment-edit]");
+        if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+        break;
+      }
+      case "cancel": state.editingComment = null; renderComments(); break;
+      case "save": saveCommentEdit(id, btn); break;
+      case "delete": deleteComment(id, btn); break;
+    }
+  });
+  // 수정 중인 글을 상태에도 보관해 두어, 다른 사람이 댓글을 달아 목록이 다시 그려져도 쓰던 내용이 남게 합니다.
+  $("commentList").addEventListener("input", event => {
+    if (state.editingComment && event.target.matches("[data-comment-edit]")) state.editingComment.text = event.target.value;
+  });
+  // 문제를 지울 때 그 문제의 댓글도 함께 지웁니다. 실패해도(규칙 미적용 등) 문제 삭제는 계속 진행합니다.
+  async function deleteProblemComments(problemId) {
+    try {
+      const snap = await getDocs(commentsRef(problemId));
+      await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+    } catch (error) {
+      console.error("댓글 삭제 오류:", error);
+    }
+  }
+
   // ───────── 사진 압축/저장 ─────────
   // 사진은 Firebase Storage 대신 압축한 JPEG 데이터로 Firestore에 저장합니다.
   // Firestore 문서 크기 제한(1MiB)을 넘지 않도록 이미지 데이터는 600KiB 이하로 맞춥니다.
   async function compressWallImage(file) {
     const bitmap = await createImageBitmap(file);
-    let width = bitmap.width;
-    let height = bitmap.height;
-    const maxDimension = 1280;
+    // 중간에 오류가 나도 비트맵 메모리를 반드시 풀어 줍니다.
+    try {
+      let width = bitmap.width;
+      let height = bitmap.height;
+      const maxDimension = 1280;
 
-    if (Math.max(width, height) > maxDimension) {
-      const scale = maxDimension / Math.max(width, height);
-      width = Math.round(width * scale);
-      height = Math.round(height * scale);
-    }
-
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("사진을 처리할 수 없습니다.");
-
-    for (let resizeAttempt = 0; resizeAttempt < 5; resizeAttempt++) {
-      canvas.width = width;
-      canvas.height = height;
-      context.clearRect(0, 0, width, height);
-      context.drawImage(bitmap, 0, 0, width, height);
-
-      // 품질이 낮을수록 용량이 줄어드므로, 이진 탐색으로 목표 용량 안의 가장 높은 품질을 찾습니다.
-      let low = 0.4;
-      let high = 0.85;
-      let best = null;
-      for (let step = 0; step < 4; step++) {
-        const quality = (low + high) / 2;
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
-        if (!blob) throw new Error("사진 압축에 실패했습니다.");
-        if (blob.size <= TARGET_IMAGE_BYTES) { best = blob; low = quality; } else { high = quality; }
+      if (Math.max(width, height) > maxDimension) {
+        const scale = maxDimension / Math.max(width, height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
       }
 
-      if (best) {
-        const result = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error("사진 데이터를 읽지 못했습니다."));
-          reader.readAsDataURL(best);
-        });
-        bitmap.close();
-        return result;
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("사진을 처리할 수 없습니다.");
+
+      for (let resizeAttempt = 0; resizeAttempt < 5; resizeAttempt++) {
+        canvas.width = width;
+        canvas.height = height;
+        context.clearRect(0, 0, width, height);
+        context.drawImage(bitmap, 0, 0, width, height);
+
+        // 품질이 낮을수록 용량이 줄어드므로, 이진 탐색으로 목표 용량 안의 가장 높은 품질을 찾습니다.
+        let low = 0.4;
+        let high = 0.85;
+        let best = null;
+        for (let step = 0; step < 4; step++) {
+          const quality = (low + high) / 2;
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+          if (!blob) throw new Error("사진 압축에 실패했습니다.");
+          if (blob.size <= TARGET_IMAGE_BYTES) { best = blob; low = quality; } else { high = quality; }
+        }
+
+        if (best) {
+          const result = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error("사진 데이터를 읽지 못했습니다."));
+            reader.readAsDataURL(best);
+          });
+          return result;
+        }
+
+        width = Math.round(width * 0.8);
+        height = Math.round(height * 0.8);
       }
 
-      width = Math.round(width * 0.8);
-      height = Math.round(height * 0.8);
+      throw new Error("사진 용량을 줄이지 못했습니다. 더 작은 사진을 선택해 주세요.");
+    } finally {
+      bitmap.close();
     }
-
-    bitmap.close();
-    throw new Error("사진 용량을 줄이지 못했습니다. 더 작은 사진을 선택해 주세요.");
   }
   // 사진 전용 문서 저장. 실패 원인(권한, 용량 등)을 메시지에 그대로 보여 줍니다.
   async function savePhoto(problemId, imageDataUrl) {
@@ -1239,6 +1430,8 @@
     return filtered;
   }
   function renderProblemList() {
+    // 문제 목록을 아직 받지 못했거나 불러오기에 실패했다면(그 안내 문구를 지우지 않도록) 그리지 않습니다.
+    if (!problemsReady) return;
     const filtered = visibleProblems();
     $("problemList").innerHTML = filtered.length
       ? filtered.map(renderCard).join("")
@@ -1252,6 +1445,7 @@
     if (!problem || !confirm(`'${problem.name || "이 문제"}'을(를) 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
     button.disabled = true; button.textContent = "삭제 중…";
     try {
+      await deleteProblemComments(problem.id);
       // 사진 문서를 먼저 지우고, 성공한 뒤 문제를 지웁니다. 사진 삭제가 실패하면 문제는 그대로 남아 반쪽만 지워지지 않습니다.
       if (problem.hasImage) await deleteDoc(imageDoc(problem.id));
       await deleteDoc(problemDoc(problem.id));
@@ -1271,7 +1465,7 @@
     state.wallFile = null; clearWallPreview(); $("wallFile").value = "";
     setWallImage($("editorWall"), imageUrl);
     setEditorPhotoSettings(photo);
-    refreshEditor(); renderEditorMode();
+    updateHoldTools(); renderEditorMode();
   }
   // 문제변경: 선택한 문제를 편집 화면에 불러와 같은 문제를 수정합니다.
   async function startEditProblem(id) {
@@ -1375,9 +1569,9 @@
     $("detailDownloadBtn").classList.toggle("hidden", !hasPhoto(p));
     setWallImage(wall, inlineImage(p));
     renderHolds(wall, p.holds || [], false, p.type === "endurance");
-    // 뒤로가기 한 번이 상세만 닫도록 기록을 하나 쌓아 둡니다.
-    if (!detailHistoryPushed) { history.pushState({ climbDetail: true }, ""); detailHistoryPushed = true; }
     $("detailBackdrop").classList.remove("hidden");
+    pushOverlay("detail");
+    watchComments(id);
     // 새로 저장된 문제는 사진을 상세를 열 때만 따로 가져옵니다. 예전 문제는 위에서 바로 표시됩니다.
     if (!inlineImage(p) && p.hasImage) {
       try {
@@ -1493,31 +1687,7 @@
     }
   });
   $("detailOriginalBtn").addEventListener("click", () => setOriginalPhoto(!$("detailWall").classList.contains("original-photo")));
-  // 상세 닫기: 뒤로가기와 같은 동작을 위해, 쌓아 둔 기록이 있으면 그 기록을 되돌려서 닫습니다.
-  let detailHistoryPushed = false;
-  function closeDetailView() {
-    $("detailBackdrop").classList.add("hidden");
-    detailHistoryPushed = false;
-  }
-  function hideDetail() {
-    if (detailHistoryPushed) history.back();
-    else closeDetailView();
-  }
-  // 휴대폰/브라우저 뒤로가기는 상세만 닫고 앱 화면은 그대로 둡니다.
-  window.addEventListener("popstate", () => {
-    if (isFullOpen()) closeFullView();
-    else if (!$("detailBackdrop").classList.contains("hidden")) closeDetailView();
-    else if (!$("authBackdrop").classList.contains("hidden")) closeAuthView();
-  });
-  $("closeDetail").addEventListener("click", hideDetail);
-  $("detailBackdrop").addEventListener("click", e => { if (e.target === e.currentTarget) hideDetail(); });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    if (isFullOpen()) hideFullView();
-    else if (!$("authBackdrop").classList.contains("hidden")) hideAuthModal();
-    else if (!$("memberBackdrop").classList.contains("hidden")) closeMemberModal();
-    else hideDetail();
-  });
+  $("closeDetail").addEventListener("click", () => dismissOverlay("detail"));
 
   // ───────── 상세 화면 좌우 넘기기 ─────────
   // 왼쪽으로 밀면 다음 문제, 오른쪽으로 밀면 이전 문제를 보여 줍니다. 목록의 처음과 끝에서는 넘어가지 않습니다.
@@ -1533,7 +1703,8 @@
   }
   const detailBackdrop = $("detailBackdrop");
   detailBackdrop.addEventListener("touchstart", e => {
-    swipeStart = e.touches.length === 1 && !isFullOpen()
+    // 댓글 입력 중에 글자를 끌어 선택하다가 다른 문제로 넘어가지 않도록 댓글 영역은 제외합니다.
+    swipeStart = e.touches.length === 1 && !isFullOpen() && !e.target.closest("#commentSection")
       ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
       : null;
   }, { passive: true });
@@ -1555,7 +1726,6 @@
   const zoomPointers = new Map();
   let pinchStart = null; // { dist, scale }
   let panStart = null;   // { x, y, px, py }
-  const clampRange = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   function setZoom(scale) {
     zoom.scale = clampRange(scale, ZOOM_MIN, ZOOM_MAX);
     const wall = $("detailWall");
@@ -1615,8 +1785,7 @@
 
   // ───────── 사진 크게 보기(전체 화면) ─────────
   // 확대/축소 영역을 전체 화면 층으로 옮겨 쓰고, 닫으면 원래 자리로 돌려놓습니다.
-  let fullHistoryPushed = false;
-  const isFullOpen = () => !$("fullView").classList.contains("hidden");
+  const isFullOpen = () => isOverlayOpen("full");
   // 사진이 화면 안에 전부 들어가도록 크기를 맞춥니다. 비율은 사진 비율을 그대로 써서 홀드 위치가 어긋나지 않게 합니다.
   function fitFullWall() {
     const wall = $("detailWall"), view = $("detailZoomView");
@@ -1633,24 +1802,19 @@
     $("fullStage").appendChild($("zoomHome"));
     fitFullWall();
     setZoom(1);
-    if (!fullHistoryPushed) { history.pushState({ climbFull: true }, ""); fullHistoryPushed = true; }
+    pushOverlay("full");
   }
+  // 닫을 때는 확대/축소 영역을 원래 자리(상세 창)로 돌려놓습니다. 기록 처리는 closeOverlay/dismissOverlay가 맡습니다.
   function closeFullView() {
     $("fullView").classList.add("hidden");
     $("zoomSlot").appendChild($("zoomHome"));
     $("detailWall").style.width = "";
     $("detailWall").style.height = "";
     setZoom(1);
-    fullHistoryPushed = false;
-  }
-  // 닫기 버튼과 Esc는 기록을 되돌려서 닫습니다. 뒤로가기는 popstate에서 같은 처리를 합니다.
-  function hideFullView() {
-    if (fullHistoryPushed) history.back();
-    else closeFullView();
   }
   // 작은 상세 창에서 사진을 누르면 크게 보기 화면이 뜹니다. 드래그로 스크롤한 경우에는 click이 발생하지 않습니다.
   $("detailZoomView").addEventListener("click", () => { if (!isFullOpen()) openFullView(); });
-  $("fullCloseBtn").addEventListener("click", hideFullView);
+  $("fullCloseBtn").addEventListener("click", () => dismissOverlay("full"));
   window.addEventListener("resize", () => {
     if (isFullOpen()) { fitFullWall(); setZoom(zoom.scale); }
   });
@@ -1695,6 +1859,8 @@
     state.user = user;
     state.isAdmin = Boolean(user && (user.email || "").toLowerCase() === ADMIN_EMAIL);
     renderAuth();
+    state.editingComment = null; // 로그아웃하거나 계정이 바뀌면 수정 중이던 댓글 창을 닫습니다.
+    renderComments();
     watchSolves(user ? user.uid : "");
     ensureMemberRecord(user);
     watchMembers();
@@ -1703,7 +1869,7 @@
   });
   // 모든 방문자에게 공개된 문제 목록을 실시간으로 구독합니다.
   onSnapshot(query(problemsRef, orderBy("createdAt", "desc")), snapshot => {
-    state.problems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    state.problems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
     problemsReady = true;
     renderProblemList();
   }, error => {
@@ -1714,7 +1880,7 @@
   setProblemType($("problemType").value);
   updateEditorGrades();
   updateFilterGrades();
-  refreshEditor();
+  updateHoldTools();
   renderAuth();
 </script>
 <script>
